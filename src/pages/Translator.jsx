@@ -173,7 +173,7 @@ export default function Translator() {
     <div>
       <h2 className="text-2xl font-semibold mb-4">Text Translator</h2>
 
-      <div className="flex gap-2 mb-3 flex-col lg:flex-row w-100 lg:w-4xl">
+      <div className="flex gap-2 mb-3 flex-col lg:flex-row w-full lg:w-4xl">
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}

@@ -54,7 +54,7 @@ export default function RandomString() {
         </div>
       )}
 
-      <div className="space-y-6 flex flex-col items-center p-5 w-full h-full">
+      <div className="space-y-6 flex flex-col items-center p-5 w-full h-full z-0">
         <h2 className="text-xl font-semibold mb-10 relative">Random String Generator
           <button
             onClick={() => setShowHelp(true)}
@@ -72,7 +72,7 @@ export default function RandomString() {
             max="64"
             value={length}
             onChange={(e) => setLength(e.target.value)}
-            className="w-50 p-3 border rounded"
+            className="max-w-50 p-3 border rounded"
           />
           <button
             onClick={generate}
@@ -90,7 +90,7 @@ export default function RandomString() {
           />
           <span className="text-sm">Auto (every 5s)</span>
         </label>
-        <div className="p-3 border rounded bg-gray-50 font-mono text-lg w-90 sm:max-w-4xl break-words sm:w-full text-gray-800">
+        <div className="p-3 border rounded bg-gray-50 font-mono text-lg w-full sm:max-w-4xl break-words sm:w-full text-gray-800">
           {str}
         </div>
       </div>

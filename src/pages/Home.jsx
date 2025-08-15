@@ -29,11 +29,7 @@ export default function Home() {
                     </li>
                 </ol>
             </div>
-            <footer className="absolute bottom-0 p-10 w-full text-center">
-                <a className="text-md text-violet-500 dark:text-violet-400 mt-6" href="https://sujankumark.netlify.app/" target="_blank" rel="noopener noreferrer">
-                    © 2025 Tranzo. All rights reserved.
-                </a>
-            </footer>
+            
         </div>
     );
 }

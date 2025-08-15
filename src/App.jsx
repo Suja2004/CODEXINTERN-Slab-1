@@ -3,41 +3,62 @@ import { Routes, Route, NavLink } from "react-router-dom";
 import Home from "./pages/Home";
 import Translator from "./pages/Translator";
 import RandomString from "./pages/RandomString";
+import { Menu, X } from "lucide-react";
 
 export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+
+  const linkClass = ({ isActive }) =>
+    `block text-lg px-3 py-2 rounded transition-all duration-200 ease-in-out 
+     hover:text-violet-600 ${isActive ? "text-violet-500 font-semibold" : ""}`;
+
   return (
-    <div className="min-h-screen p-6 dark:bg-[#030a1b] dark:text-[#cbd5e1] w-full">
+    <div className="min-h-screen dark:bg-[#030a1b] dark:text-[#cbd5e1] w-full">
       <header className="mb-6">
-        <nav className="flex gap-4 items-center justify-between p-4 shadow-lg shadow-gray-200 dark:shadow-[#0f172a] rounded-lg bg-white dark:bg-[#010a1f]">
-          <NavLink
-            to="/"
-            className="text-3xl font-semibold text-violet-700"
-          >
+        <nav className="flex items-center justify-between p-4 shadow-lg shadow-gray-200 dark:shadow-[#0f172a] rounded-lg bg-white dark:bg-[#010a1f] relative">
+          <NavLink to="/" className="text-3xl font-semibold text-violet-700">
             Tranzo
           </NavLink>
-          <div>
-            <NavLink
-              to="/translate"
-              className={({ isActive }) =>
-                `text-lg px-3 py-1 rounded relative transition-all duration-200 ease-in-out 
-     hover:text-violet-600 hover:scale-105 
-     ${isActive ? "text-violet-500 font-semibold after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-violet-500 after:scale-x-100 after:transition-transform after:duration-300" : "after:scale-x-0"}`
-              }
-            >
+
+          <div className="hidden md:flex gap-4">
+            <NavLink to="/translate" className={linkClass}>
               Translator
             </NavLink>
-
-            <NavLink
-              to="/random"
-              className={({ isActive }) =>
-                `text-lg px-3 py-1 rounded relative transition-all duration-200 ease-in-out 
-     hover:text-violet-600 hover:scale-105 
-     ${isActive ? "text-violet-500 font-semibold after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-violet-500 after:scale-x-100 after:transition-transform after:duration-300" : "after:scale-x-0"}`
-              }
-            >
+            <NavLink to="/random" className={linkClass}>
               Random
             </NavLink>
           </div>
+
+          <div className="md:hidden">
+            {isMenuOpen ? (
+              <X
+                className="w-6 h-6 cursor-pointer text-violet-500"
+                onClick={() => setIsMenuOpen(false)}
+              />
+            ) : (
+              <Menu
+                className="w-6 h-6 cursor-pointer text-violet-500"
+                onClick={() => setIsMenuOpen(true)}
+              />
+            )}
+          </div>
+
+          {isMenuOpen && (
+            <div className="absolute w-full top-full right-0 mt-2 bg-white dark:bg-[#010a1f] rounded-lg shadow-lg flex flex-col text-center md:hidden z-1">
+              <NavLink
+                to="/translate"
+                className={linkClass}
+              >
+                Translator
+              </NavLink>
+              <NavLink
+                to="/random"
+                className={linkClass}
+              >
+                Random
+              </NavLink>
+            </div>
+          )}
         </nav>
       </header>
 
@@ -48,6 +69,17 @@ export default function App() {
           <Route path="/random" element={<RandomString />} />
         </Routes>
       </main>
+
+      <footer className="p-6 w-full text-center bg-white/60 dark:bg-[#030a1b]/60 md:fixed md:bottom-0">
+        <a
+          className="text-md text-violet-500 dark:text-violet-400"
+          href="https://sujankumark.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          © 2025 Tranzo. All rights reserved.
+        </a>
+      </footer>
     </div>
   );
 }
