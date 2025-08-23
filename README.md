@@ -1,12 +1,88 @@
-# React + Vite
+# Tranzo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tranzo is a modern web app built with **React + Vite + TailwindCSS** that provides two main tools:  
+1. **Translator** – Translate text between languages.  
+2. **Random String Generator** – Generate random strings for testing, development, or fun.  
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
+- 🌐 **Translator** – Easily convert text to another language.  
+- 🎲 **Random Generator** – Generate random strings of varying lengths.  
+- 📱 **Responsive Navbar** – Mobile-friendly with smooth toggle menu.  
+- 🌙 **Dark Mode Support** – Clean design in both light and dark themes.  
+- ⚡ **Fast & Modern Stack** – Powered by React, Vite, and TailwindCSS.  
+- ✨ The Navbar implements **React Router** to provide smooth navigation between pages (Home, Translator, and Random Generator) without refreshing the browser.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack
+- **React 18** – Frontend library  
+- **Vite** – Fast bundler and dev server  
+- **TailwindCSS** – Utility-first CSS framework  
+- **React Router** – For page navigation  
+- **Lucide Icons** – Clean, modern icons  
+
+---
+
+## 📂 Project Structure
+<pre>
+src/
+├── pages/
+│ ├── Home.jsx
+│ ├── Translator.jsx
+│ └── RandomString.jsx
+├── App.jsx
+├── main.jsx
+└── index.css
+</pre>
+
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js >= 18  
+- npm or yarn  
+
+### Installation
+
+# Clone the repo
+```
+git clone https://github.com/Suja2004/CODEXINTERN-Slab-1.git
+```
+
+
+# Navigate to project
+```
+cd CODEXINTERN-Slab-1
+```
+
+
+# Install dependencies
+```
+npm install
+```
+Run Locally
+```
+npm run dev
+```
+
+
+App will be running at 👉 http://localhost:5173
+
+## 📸 Screenshots
+
+### 📱 Home Page
+![Home Page Screenshot](./Tranzo/home.png)
+
+### 🔤 Translator
+![Translator Screenshot](./Tranzo/translator.png)
+
+### 🎲 Random Text Generator
+![Random Text Generator Screenshot](./Tranzo/random_text.png)
+
+## 👨‍💻 Author
+
+🌍 [**Sujan Kumar K**](https://sujankumark.netlify.app/)
